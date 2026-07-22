@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Crie gratuitamente um currículo simples e otimizado para sistemas ATS." />
+    <title>Gerador de Currículo ATS Friendly</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Gerador de Currículo ATS Friendly</h1>
+      <p>Preencha os dados e visualize seu currículo otimizado para sistemas de triagem.</p>
+    </header>
+
+    <main class="workspace">
+      <form id="resume-form" class="editor" autocomplete="on">
+        <section class="form-section">
+          <h2>Dados Pessoais</h2>
+          <label class="wide">Nome completo *<input name="name" required /></label>
+          <label>E-mail *<input name="email" type="email" required /></label>
+          <label>Telefone *<input name="phone" type="tel" required /></label>
+          <label>LinkedIn<input name="linkedin" placeholder="linkedin.com/in/seu-perfil" /></label>
+          <label>Cidade / Estado<input name="location" placeholder="São Paulo, SP" /></label>
+        </section>
+
+        <section class="form-section">
+          <h2>Resumo Profissional</h2>
+          <label class="wide sr-label">Resumo profissional<textarea name="summary" rows="4" placeholder="Breve resumo sobre sua trajetória, competências e objetivos."></textarea></label>
+        </section>
+
+        <section class="form-section repeatable-section" data-section="experiences">
+          <div class="section-heading"><h2>Experiência Profissional</h2><button class="secondary add-item" type="button">+ Adicionar</button></div>
+          <div class="items" id="experiences"></div>
+        </section>
+
+        <section class="form-section repeatable-section" data-section="education">
+          <div class="section-heading"><h2>Formação Acadêmica</h2><button class="secondary add-item" type="button">+ Adicionar</button></div>
+          <div class="items" id="education"></div>
+        </section>
+
+        <section class="form-section">
+          <h2>Habilidades</h2>
+          <label class="wide sr-label">Habilidades<input name="skills" placeholder="Separe por vírgula: JavaScript, React, SQL, Gestão de projetos" /></label>
+        </section>
+
+        <section class="form-section repeatable-section" data-section="languages">
+          <div class="section-heading"><h2>Idiomas</h2><button class="secondary add-item" type="button">+ Adicionar</button></div>
+          <div class="items" id="languages"><p class="empty-message">Nenhum idioma adicionado.</p></div>
+        </section>
+
+        <button class="primary" type="button" id="download-pdf">Baixar PDF</button>
+      </form>
+
+      <section class="preview-pane" aria-label="Pré-visualização do currículo">
+        <div class="preview-heading"><h2>Pré-visualização</h2><span>Formato ATS Friendly</span></div>
+        <article id="resume-preview" class="resume" aria-live="polite">
+          <header class="resume-header">
+            <h1 data-preview="name">Seu Nome Completo</h1>
+            <p class="contact-line" data-preview="contact"></p>
+          </header>
+          <section data-block="summary" hidden><h2>Resumo Profissional</h2><p data-preview="summary"></p></section>
+          <section data-block="experiences" hidden><h2>Experiência Profissional</h2><div data-preview-list="experiences"></div></section>
+          <section data-block="education" hidden><h2>Formação Acadêmica</h2><div data-preview-list="education"></div></section>
+          <section data-block="skills" hidden><h2>Habilidades</h2><p data-preview="skills"></p></section>
+          <section data-block="languages" hidden><h2>Idiomas</h2><div data-preview-list="languages"></div></section>
+        </article>
+      </section>
+    </main>
+
+    <template id="experience-template">
+      <fieldset class="item-card">
+        <legend>Experiência</legend><button type="button" class="remove-item" aria-label="Remover experiência">Remover</button>
+        <label>Cargo<input data-field="role" /></label>
+        <label>Empresa<input data-field="company" /></label>
+        <label class="wide">Período<input data-field="period" placeholder="Jan/2022 - Atual" /></label>
+        <label class="wide">Descrição das atividades<textarea data-field="description" rows="3"></textarea></label>
+      </fieldset>
+    </template>
+
+    <template id="education-template">
+      <fieldset class="item-card">
+        <legend>Formação</legend><button type="button" class="remove-item" aria-label="Remover formação">Remover</button>
+        <label>Curso<input data-field="course" /></label>
+        <label>Instituição<input data-field="institution" /></label>
+        <label class="wide">Período<input data-field="period" placeholder="2018 - 2022" /></label>
+      </fieldset>
+    </template>
+
+    <template id="language-template">
+      <fieldset class="item-card compact">
+        <legend>Idioma</legend><button type="button" class="remove-item" aria-label="Remover idioma">Remover</button>
+        <label>Idioma<input data-field="language" /></label>
+        <label>Nível<select data-field="level"><option value="">Selecione</option><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Fluente</option><option>Nativo</option></select></label>
+      </fieldset>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
